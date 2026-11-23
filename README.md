@@ -1,12 +1,12 @@
 # Fleet Findings — measured results from a home-lab LLM fleet
 
 > **Status: PUBLIC (since 2026-11-06).** Contents current as of
-> 2026-11-15: the Mint adoption batches and the 2026-11-12 Mint
+> 2026-11-22: the Mint adoption batches and the 2026-11-12 Mint
 > rulings, the Fortress certified batteries R10–R17 plus the
 > Tranche A session-variable battery (F-70 → F-100), one
 > explicitly INTERIM page for the still-running R19 battery, and
 > the fleet task-delivery program records (Fleet Bus A/B, v2,
-> v3, and SwarmChat) under `docs/`.
+> v3, and SwarmChat) under `docs/`, plus the Fortress cell rule and four-GPU operations records, the Mint 30B judge-lane adoption, and the 2026-11-22 vision-funnel and coder-tryout measurements.
 
 ## What this is
 
@@ -76,11 +76,11 @@ evals/          descriptions of the frozen eval sets behind the findings
 
 See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
 
-## Contents (2026-11-15)
+## Contents (2026-11-22)
 
-- **87 finding entries** in `findings/` (see `findings/README.md`
+- **93 finding entries** in `findings/` (see `findings/README.md`
   for the index):
-  - **19 Mint findings**: the 16 adopted entries — the TUNING
+  - **20 Mint findings**: the 16 adopted entries — the TUNING
     #97 batch (2026-11-04), adoptions #138/#139 (2026-11-05),
     the five adoption filings of 2026-11-06, and the 2026-11-09
     adoptions (#221 restate-then-label, #234 chunk-fuse, #236
@@ -88,10 +88,10 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     phi4-mini drift certificate **CERTIFIED** (hook axis filed
     as a range), E263's checker certification **closed, bar
     not met**, and E259-F **subsumed by W8, closed unrun**
-    (TUNING #277/#278). E264 (bar met, PROPOSED) is recorded
+    (TUNING #277/278) — plus the 2026-11-17 adoption of the 30B judge lane (TUNING #296). E264 (bar met, PROPOSED) is recorded
     in the index's not-seeded section until its adoption
     review rules.
-  - **67 Fortress findings**, all certified: batteries R10
+  - **72 Fortress findings**, all certified: batteries R10
     (F-35 → F-41), R11 (F-42 → F-48), R11.5 (F-49 → F-52), R15
     (F-53 → F-58), R16 (F-59 → F-64, plus the T6/T7 void arms
     filed as void), R17 (F-65 → F-69, the replication/audit
@@ -103,7 +103,7 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     732-cycle soak that found the trap draw constant at
     47/49. One arm is filed as void inside F-94: A25's
     phi4-mini check produced no data (HTTP 404 — the model
-    is absent from that lane's store).
+    is absent from that lane's store). The November round adds the cell rule (F-101–F-106), the four-GPU fan-control record, the CPU-YOLO AVX probe, the jersey-funnel ensemble study, and the in-house checker build.
   - **1 INTERIM page**: battery R19 (the 128 GB oversized-model
     proof) is still running; its completed arms are published as
     a single interim entry with no F-numbers, pending the
@@ -128,8 +128,12 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     0 shipped-wrong, 0 lost. Its V1 run failed on a harness
     fault (4 lost, scored not excused) and is published
     in full alongside the v2 parity fix.
-- **Platform pages settled for both machines** — the Fortress
-  page records the current (2026-11-10) fingerprint and the
-  2026-11-08 fingerprint the R10–R17 findings cite.
+- **Platform pages due an update** — the Fortress page
+  records the (2026-11-10) fingerprint and the 2026-11-08
+  fingerprint the R10–R17 findings cite, but predates the
+  native-Ubuntu host, the fourth GPU, and driver 580.178.04;
+  the Mint page predates the 32 GB upgrade. The November
+  entries state the fingerprint in force at their
+  measurement; the platform-page refresh is a separate pass.
 - **1 contribution draft**: a llama.cpp bug report (see
   `contributions/`), marked DRAFT — NOT SENT.

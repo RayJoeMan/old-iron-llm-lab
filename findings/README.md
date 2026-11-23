@@ -5,7 +5,7 @@ fleet's working program and exported from its private ledger (cited per
 entry by experiment id + tuning entry number). The 2026-11-04 →
 2026-11-06 batches were measured on the **Mint** platform; the
 2026-11-08 batches were measured on **Fortress** (each Fortress entry
-says so, and cites its platform page).
+says so, and cites its platform page). The 2026-11-17 → 2026-11-22 batches were measured on Fortress in its four-GPU, native-Ubuntu state and on the Mint at 32 GB; each entry states the fingerprint in force at its measurement.
 
 ## 2026-11-04 — the TUNING #97 adoption batch
 
@@ -220,6 +220,27 @@ the main-chat rulings the record reserved to it.
 | [Independent checker certification: BAR NOT MET](2026-11-12-e263-phi-checker-bar-not-met.md) | phi4-mini echoes the ruler instead of checking: delivery-parse catch 0/18 and 0/24, false-flags an order of magnitude worse under any parse — slot closed, phi stays metadata-only (TUNING #277) |
 | [phi4-mini drift certificate: CERTIFIED](2026-11-12-e258-phi4mini-drift-certificate.md) | Every structural axis exact, eval in band; the hook axis filed as a **range (30–36)** on a non-deterministic lane, byte-identity expectation dropped (TUNING #278) |
 | [E259-F: SUBSUMED by W8](2026-11-12-e259f-subsumed-by-w8.md) | Closed unrun: its rebalance already is W8's P1 arm on a fresh hash-frozen set at stricter bars; the E259 set is development evidence only (TUNING #278) |
+
+## 2026-11-17 — Fortress cell rule + Mint 30B adoption
+
+| Finding | One-line result |
+|---|---|
+| [The cell rule: pinned per-socket instances](2026-11-17-cell-rule-pinned-per-socket.md) | Same model, same 20 threads: default 11.94 → distribute 13.16 → pinned pair **18.48 aggregate (+55%)** → pinned pair + each socket's own GPU **35.51 (+197%)** — and membind did *not* localize the weights (shared mmap ~50/50); the win is thread/heap locality, claimed as exactly that (F-101) |
+| [Mint 30B judge lane](2026-11-17-mint-30b-judge-lane.md) | qwen3:30b-a3b **ADOPTED** on the 2016 laptop at 32 GB (TUNING #296): ~11.3 tok/s CPU-resident as the VERIFY gate's escalation judge (one escalation per item, serial only); first backlog 4/4 well-formed verdicts in 393.8 s; the #239 CPU-only load ban re-scopes to 16 GB; the checker slot stays closed (#260) |
+
+## 2026-11-21 — Fortress four-GPU operations
+
+| Finding | One-line result |
+|---|---|
+| [Four GPUs, headless fan control](2026-11-21-four-gpu-fan-control.md) | Four mixed cards (Maxwell + 3× Turing) serve simultaneously in one Z820; their blowers *are* settable headless — dedicated Xorg :99 + cool-bits=4 + root `nvidia-settings` with `WAYLAND_DISPLAY` unset, wrapped in systemd units: **85/82/85 °C throttling → 74/67/76 °C**, curve daemon then holds 69–74 °C un-throttled (F-103) |
+
+## 2026-11-22 — Fortress vision funnel + runtime probes
+
+| Finding | One-line result |
+|---|---|
+| [CPU-YOLO on AVX-only Xeons](2026-11-22-cpu-yolo-avx-only.md) | **PROBE — it runs:** ONNX Runtime 1.32 executes YOLO11n on AVX-only Ivy Bridge, empty stderr, **55.9 ms/frame at 8 threads** (327.8 at 1; 20 regresses, 40 collapses under contention) — the AVX2 wall is per-runtime, not per-silicon (F-104) |
+| [The jersey funnel, measured](2026-11-22-jersey-funnel-ensemble.md) | Reader 69.6% exact / checker 81.0% precision at a 48.2 s/item M4000 median; the pooled headline was wrong — corrected ≥3/4 view agreement is **42/43 = 97.7% on unique items and is a routing signal, not evidence**; EasyOCR alone holds independent confirmation (15/15 unique); a dozen specialists measured, **no seats**; all-voice oracle 73.3% (F-105) |
+| [In-house checker build](2026-11-22-checker-build-no-seat.md) | **NO SEAT:** three cycles beat the precision bar (best 91.2%) at 23–374 ms/item vs the incumbent's ~48.2 s — and all fail recall (best 39.5% vs 54.7% bar); the binding constraint is the false-confirm caps, not the headline bars (F-106) |
 
 ## Not seeded (deliberately)
 
