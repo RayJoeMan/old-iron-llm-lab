@@ -5,7 +5,7 @@ fleet's working program and exported from its private ledger (cited per
 entry by experiment id + tuning entry number). The 2026-11-04 →
 2026-11-06 batches were measured on the **Mint** platform; the
 2026-11-08 batches were measured on **Fortress** (each Fortress entry
-says so, and cites its platform page). The 2026-11-17 → 2026-11-22 batches were measured on Fortress in its four-GPU, native-Ubuntu state and on the Mint at 32 GB; each entry states the fingerprint in force at its measurement.
+says so, and cites its platform page). The 2026-11-17 → 2026-11-22 batches were measured on Fortress in its four-GPU, native-Ubuntu state and on the Mint at 32 GB; each entry states the fingerprint in force at its measurement. The 2026-11-25 → 2026-11-28 batches add the OpenVINO battery and the Mint test chain (Mint), and the post-burn battery T9 + Waves 2–3 (Fortress, epoch 1: 2× E5-2660 v2, all four GPUs 8192 MiB); each entry states the fingerprint in force at its measurement.
 
 ## 2026-11-04 — the TUNING #97 adoption batch
 
@@ -242,6 +242,55 @@ the main-chat rulings the record reserved to it.
 | [The jersey funnel, measured](2026-11-22-jersey-funnel-ensemble.md) | Reader 69.6% exact / checker 81.0% precision at a 48.2 s/item M4000 median; the pooled headline was wrong — corrected ≥3/4 view agreement is **42/43 = 97.7% on unique items and is a routing signal, not evidence**; EasyOCR alone holds independent confirmation (15/15 unique); a dozen specialists measured, **no seats**; all-voice oracle 73.3% (F-105) |
 | [In-house checker build](2026-11-22-checker-build-no-seat.md) | **NO SEAT:** three cycles beat the precision bar (best 91.2%) at 23–374 ms/item vs the incumbent's ~48.2 s — and all fail recall (best 39.5% vs 54.7% bar); the binding constraint is the false-confirm caps, not the headline bars (F-106) |
 
+
+## 2026-11-25 — OpenVINO battery (Mint)
+
+Measured on the **Mint** platform (see `platforms/mint.md`),
+under a frozen pre-registration; Fortress untouched (OpenVINO
+floors at AVX2). Filed in the working program as Mint TUNING
+#306–#308.
+
+| Finding | One-line result |
+|---|---|
+| [OpenVINO: three legs, zero adoptions](2026-11-25-openvino-battery-no-adoption.md) | Embeddings: the dimension-matched arm passes quality and fails the ≥3× clause at 1.21×; GenAI decode best arm **0.58×** llama.cpp vs a ≥1.5× bar; YOLO FP32 1.29× at 92.1% agreement, INT8 agreement collapses to ~0.61 — **NOT ADOPTED, 0-for-3** (F-114) |
+
+## 2026-11-25 → 2026-11-27 — Mint test chain
+
+Measured on the **Mint** platform (see `platforms/mint.md`)
+while production was paused for the chain: a judge program
+(head-to-head, soak, contention, grammar constraint, a
+challenger), a prefill audit that retracted one of the
+fleet's own filed numbers, and two hardware-policy closures.
+
+| Finding | One-line result |
+|---|---|
+| [Judge head-to-head: 30B vs cloud judge](2026-11-25-judge-headtohead-mint30b-vs-luna.md) | On a frozen 24-item set neither judge had decided: agreement **9/24 = 37.5%** — every disagreement is the cloud judge failing a draft the 30B passed; the cloud judge is ~19× faster (4.4 s vs 85.2 s median); the judges are **not interchangeable** (F-116) |
+| [Judge lane soak + starvation](2026-11-26-judge-lane-soak-starvation.md) | 90-minute soak: 58 items, **58/58 well-formed**, drift −2.9%, steady ~88 °C; under production-shaped contention **starvation NOT reproduced** (both arms 36/36, fixtures 12/12) — judge-priority ordering is worth ~20% median latency, not survival (F-121) |
+| [RETRACTION — GenAI warm prefill](2026-11-26-genai-prefill-retraction.md) | The filed 23–368× warm-prefill advantage was a **last-prompt cache hit**: fresh-content prefill is **18.2 tok/s, 1.05× llama.cpp**, against a ≥3× bar — mechanism proven three ways; the dependent follow-on item was cancelled by the same kill (F-115) |
+| [Grammar-constrained judge](2026-11-26-grammar-constrained-judge.md) | A JSON-schema constraint on the 30B judge: median **22.96 s vs 85.2 s** (matched ratio 0.247×), 0 malformed / 0 leaks, agreement vs the reference judge 37.5% → **54.2%**, FAIL-class recall 16.7% → **61.1%** — bar passed on all three conditions; protocol adopted 2026-11-27 (F-117) |
+| [Nemotron judge challenger: NO SEAT](2026-11-27-nemotron-judge-challenger-no-seat.md) | 24/24 well-formed, fixtures **12/12**, agreement *beats* the incumbent's (45.8% vs 37.5%) — and median latency **124.5 s vs the 85.2 s bar** fails the fourth condition: **NO SEAT**, keeper retained (F-118) |
+| [Speculative decoding on Mint CPU: NO](2026-11-27-speculative-decoding-mint-cpu-no.md) | The 0.6B draft predicts well (71–88% acceptance) and still loses **9–23% in every shape** (0.775–0.907×) on a 4-thread CPU, with byte-identity broken by batched verification — the draft does not earn "keep as draft" (F-119) |
+| [Fan AUTO: loses on clocks](2026-11-27-fan-auto-throttle-latency.md) | AUTO holds peak temp (92 °C) and pays for it in throttling: median verdict latency **128.13 s vs 85.21 s pinned (+50.4%)**, ~6.82M new package-throttle events — **bar failed, pinned full-speed stands** (F-120) |
+
+## 2026-11-26 → 2026-11-28 — Fortress post-burn battery (T9 + Waves 2–3)
+
+Measured on **Fortress** (epoch 1: 2× E5-2660 v2, DDR3-1333,
+llama.cpp build 2c192444c; **all four GPUs are 8192 MiB
+cards** — the fact that shapes half the battery). The T9
+page is INTERIM by design: its verdict renders post-swap
+against the banked capture.
+
+| Finding | One-line result |
+|---|---|
+| [T9 INTERIM — pinning collapse, quiet box](2026-11-26-t9-interim-pinning-collapse-quiet-box.md) | **INTERIM, no F-number.** The ~25× cpunodebind collapse (0.197 tok/s, recorded under load) does **not** replicate quiet: bind-verified cpunodebind-only is the fastest single-instance shape (15.630 vs 12.363 unpinned); the collapse is condition-dependent — the cell rule is *not* amended and production pinning is *not* licensed |
+| [MoE expert-cache curve, warm serving](2026-11-27-moe-expert-cache-curve-warm-serving.md) | On the warm-serving basis **no cache is the fastest point on all three models** (4096 point: 0.52× / 0.44× / 0.34× of cache-0); the 1 GiB cliff is real and is *not* the #32803 silent disable; 8192 MiB never allocates — **F-39's headline is method-bound** (F-107) |
+| [Single-card ncmoe36 beats the split](2026-11-28-single-card-ncmoe36-beats-split.md) | Sweep: only ncmoe ≥36 fits an 8192 MiB card; ncmoe36 decode 24.20 / 23.01, replay 25.8 items/h. Gate vs the only loadable split: **PASS** under both pairings (1.31× / 1.21× decode, 2.24× prefill same-session) — dual-card 30B split is not a production shape on 2× 8 GiB (F-108) |
+| [VERIFY routing: CPU fails; RTX placement](2026-11-28-verify-routing-cpu-fails-rtx-placement.md) | CPU regimes are **2.3× worse** than the deployed route (94.1 s vs ~40.7 s median) — **no CPU routing rule**; the same 8B on a bench RTX runs VERIFY at **415–420 items/h, median ~9.0 s (4.7× the seat)** and drafting at 2.8× — a placement result filed for the owner's decision (F-109) |
+| [Q5_K_M on the M4000: NOT ADOPTED](2026-11-28-q5km-not-adopted-m4000.md) | Median **−21.9%** and validation non-inferior — but paired 95% LB **0.959** (needs >1.00) and p95 **+6.6%** vs the +5% cap: the conjunction fails, Q4_K_M stands; the T13 follow-on closed with no arms (no T5 survivor) (F-110) |
+| [Tensor split beats layer; row infeasible](2026-11-28-tensor-split-beats-layer-row-infeasible.md) | **Bounded correction to F-37:** row split fails at load fleet-wide on this build ("device CUDA0 does not support split buffers"); tensor split beats layer **1.44× / 1.50× (8B), 1.55× / 1.60× (14B)**, perplexity clean — tensor is the split mode of record on the RTX pair (F-111) |
+| [Think-budget verdict fragility](2026-11-28-think-budget-verdict-fragility.md) | Every invalid VERIFY/drafting response battery-wide is **0 chars after a full-length generation**: think content eats the 512-token budget and the strip leaves an empty verdict — "validated" rates are budget-survival rates; the checker's relocation gate flipped 2/16 on exactly this mechanism and aborted as registered (F-112) |
+| [Correction — F-38 split figure provenance](2026-11-28-f38-split-figure-provenance-correction.md) | F-38's 22.57 tok/s dual-split figure is an **R10 measurement (old build, RTX+M4000 mixed pair, UD file)**; on the current pair the pure split **fails to allocate** (17.3 GiB across 16.2 GiB) — the figure is historical until re-run, and 30B placement is single-card ncmoe36 (F-113) |
+
 ## Not seeded (deliberately)
 
 - **Fortress findings outside the exported batteries** — the pre-build rounds
@@ -290,5 +339,16 @@ the main-chat rulings the record reserved to it.
   B4 blind-repair stage that met every clause and awaits the owner's
   pipeline decision; a hook temperature declined on judgment) — not
   findings until adopted, per the repo's own rule.
+- **The judge-trial cell (Fortress, staged 2026-11-26)** — pre-registered,
+  frozen, and staged with its candidates downloaded, but **no generation
+  has run**: a desk phase is not a result, and nothing from it is seeded
+  until the trial executes in a battery-safe window.
+- **The SwarmGate bake-off (commissioned 2026-11-25)** — the bake-off's
+  scored run has not executed, so there is no bake-off result to seed.
+- **Battery legs with no standalone export this round** — T18 was
+  skipped by its own gate (F-108 records the consequence); the 35B
+  decode row of the T16 session was not measured (its instruct build
+  ends raw-completion generations at ~1 token — recorded inside
+  F-108's source, gates nothing).
 - **Raw eval text and ruler values** — excluded on sensitivity grounds;
   see `evals/README.md`.

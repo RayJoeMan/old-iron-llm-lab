@@ -1,12 +1,12 @@
 # Fleet Findings — measured results from a home-lab LLM fleet
 
 > **Status: PUBLIC (since 2026-11-06).** Contents current as of
-> 2026-11-22: the Mint adoption batches and the 2026-11-12 Mint
+> 2026-11-28: the Mint adoption batches and the 2026-11-12 Mint
 > rulings, the Fortress certified batteries R10–R17 plus the
 > Tranche A session-variable battery (F-70 → F-100), one
 > explicitly INTERIM page for the still-running R19 battery, and
 > the fleet task-delivery program records (Fleet Bus A/B, v2,
-> v3, and SwarmChat) under `docs/`, plus the Fortress cell rule and four-GPU operations records, the Mint 30B judge-lane adoption, and the 2026-11-22 vision-funnel and coder-tryout measurements.
+> v3, and SwarmChat) under `docs/`, plus the Fortress cell rule and four-GPU operations records, the Mint 30B judge-lane adoption, and the 2026-11-22 vision-funnel and coder-tryout measurements, plus the 2026-11-25 OpenVINO battery and Mint test chain and the Fortress post-burn battery (T9 + Waves 2–3) with its two corrections to earlier findings (F-111 → F-37, F-113 → F-38).
 
 ## What this is
 
@@ -76,11 +76,11 @@ evals/          descriptions of the frozen eval sets behind the findings
 
 See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
 
-## Contents (2026-11-22)
+## Contents (2026-11-28)
 
-- **93 finding entries** in `findings/` (see `findings/README.md`
+- **109 finding entries** in `findings/` (see `findings/README.md`
   for the index):
-  - **20 Mint findings**: the 16 adopted entries — the TUNING
+  - **28 Mint findings**: the 16 adopted entries — the TUNING
     #97 batch (2026-11-04), adoptions #138/#139 (2026-11-05),
     the five adoption filings of 2026-11-06, and the 2026-11-09
     adoptions (#221 restate-then-label, #234 chunk-fuse, #236
@@ -90,8 +90,17 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     not met**, and E259-F **subsumed by W8, closed unrun**
     (TUNING #277/278) — plus the 2026-11-17 adoption of the 30B judge lane (TUNING #296). E264 (bar met, PROPOSED) is recorded
     in the index's not-seeded section until its adoption
-    review rules.
-  - **72 Fortress findings**, all certified: batteries R10
+    review rules. The 2026-11-25 → 2026-11-27 rounds add eight:
+    the OpenVINO battery (**NOT ADOPTED, 0-for-3**, TUNING
+    #306–#308) and the Mint test chain — the judge head-to-head
+    (agreement 9/24; the judges are not interchangeable), the
+    soak + starvation pair (starvation not reproduced), the
+    **grammar-constrained judge (adopted)**, the Nemotron
+    challenger (NO SEAT on latency alone), speculative
+    decoding on CPU (NO), fan AUTO (NO), and a filed
+    **retraction** of the fleet's own GenAI warm-prefill
+    numbers (a last-prompt cache hit, not prefill).
+  - **79 Fortress findings**, all certified: batteries R10
     (F-35 → F-41), R11 (F-42 → F-48), R11.5 (F-49 → F-52), R15
     (F-53 → F-58), R16 (F-59 → F-64, plus the T6/T7 void arms
     filed as void), R17 (F-65 → F-69, the replication/audit
@@ -103,11 +112,15 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     732-cycle soak that found the trap draw constant at
     47/49. One arm is filed as void inside F-94: A25's
     phi4-mini check produced no data (HTTP 404 — the model
-    is absent from that lane's store). The November round adds the cell rule (F-101–F-106), the four-GPU fan-control record, the CPU-YOLO AVX probe, the jersey-funnel ensemble study, and the in-house checker build.
-  - **1 INTERIM page**: battery R19 (the 128 GB oversized-model
+    is absent from that lane's store). The November round adds the cell rule (F-101–F-106), the four-GPU fan-control record, the CPU-YOLO AVX probe, the jersey-funnel ensemble study, and the in-house checker build. The post-burn battery round (F-107–F-113) adds the warm-serving expert-cache curve (F-39's headline is method-bound), the single-card ncmoe36 gate PASS, the VERIFY routing failure with its RTX placement result, Q5_K_M NOT ADOPTED, the think-budget verdict-fragility mechanism, and two corrections to this repo's own earlier findings: **F-111** bounds F-37 (row split is load-infeasible on the current build; tensor split beats layer 1.44–1.60× on the homogeneous pair) and **F-113** files the provenance of F-38's split figure (an old-build, mixed-pair measurement with no loadable counterpart on the current cards).
+  - **2 INTERIM pages**: battery R19 (the 128 GB oversized-model
     proof) is still running; its completed arms are published as
     a single interim entry with no F-numbers, pending the
-    battery audit.
+    battery audit. The post-burn battery's T9 page is interim by
+    design: the epoch-1 pre-swap capture is banked (including
+    the finding that the pinning collapse does not replicate on
+    a quiet box), and its verdict renders post-swap against
+    that capture.
 - **Fleet task-delivery program records** in `docs/` — the
   pre-registered A/B program behind the fleet's two adopted
   task-delivery systems, scored on tokens per error-free job
@@ -137,3 +150,4 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
   measurement; the platform-page refresh is a separate pass.
 - **1 contribution draft**: a llama.cpp bug report (see
   `contributions/`), marked DRAFT — NOT SENT.
+
