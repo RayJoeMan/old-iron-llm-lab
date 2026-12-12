@@ -1,12 +1,16 @@
 # Fleet Findings — measured results from a home-lab LLM fleet
 
 > **Status: PUBLIC (since 2026-11-06).** Contents current as of
-> 2026-11-28: the Mint adoption batches and the 2026-11-12 Mint
+> 2026-12-12: the Mint adoption batches and the 2026-11-12 Mint
 > rulings, the Fortress certified batteries R10–R17 plus the
 > Tranche A session-variable battery (F-70 → F-100), one
 > explicitly INTERIM page for the still-running R19 battery, and
 > the fleet task-delivery program records (Fleet Bus A/B, v2,
-> v3, and SwarmChat) under `docs/`, plus the Fortress cell rule and four-GPU operations records, the Mint 30B judge-lane adoption, and the 2026-11-22 vision-funnel and coder-tryout measurements, plus the 2026-11-25 OpenVINO battery and Mint test chain and the Fortress post-burn battery (T9 + Waves 2–3) with its two corrections to earlier findings (F-111 → F-37, F-113 → F-38).
+> v3, and SwarmChat) under `docs/`, plus the Fortress cell rule and four-GPU operations records, the Mint 30B judge-lane adoption, and the 2026-11-22 vision-funnel and coder-tryout measurements, plus the 2026-11-25 OpenVINO battery and Mint test chain and the Fortress post-burn battery (T9 + Waves 2–3) with its two corrections to earlier findings (F-111 → F-37, F-113 → F-38). Plus the December 2026 update
+> in `docs/`: the open-source-driver (nvdriver) program records,
+> the Qwen4 seat trials and the seat-shape switch, the
+> paper-test series, and the post-swap / DDR3-1866 platform
+> refresh.
 
 ## What this is
 
@@ -76,7 +80,7 @@ evals/          descriptions of the frozen eval sets behind the findings
 
 See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
 
-## Contents (2026-11-28)
+## Contents (2026-12-12)
 
 - **109 finding entries** in `findings/` (see `findings/README.md`
   for the index):
@@ -141,13 +145,79 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     0 shipped-wrong, 0 lost. Its V1 run failed on a harness
     fault (4 lost, scored not excused) and is published
     in full alongside the v2 parity fix.
-- **Platform pages due an update** — the Fortress page
-  records the (2026-11-10) fingerprint and the 2026-11-08
-  fingerprint the R10–R17 findings cite, but predates the
-  native-Ubuntu host, the fourth GPU, and driver 580.178.04;
-  the Mint page predates the 32 GB upgrade. The November
-  entries state the fingerprint in force at their
-  measurement; the platform-page refresh is a separate pass.
-- **1 contribution draft**: a llama.cpp bug report (see
-  `contributions/`), marked DRAFT — NOT SENT.
+- **December 2026 program records** in `docs/` — the
+  open-source-driver program, the new-model seat trials, and
+  the paper-test series, each filed as a completed test
+  record (adoptions remain separate owner decisions):
+  - **Qwen4-35B-A3B automation seat (2026-12-11)** —
+    **ADOPTED** on-demand on an upstream llama.cpp build:
+    28.75 tok/s on one 8 GiB Turing card, quality gates
+    23/24, 19/20, 25/27; the fleet pin cannot load the
+    model at all. Post-swap re-baseline (2026-12-12):
+    30.06 tok/s on the 2687W pair.
+  - **Strata + DFlash2 (2026-12-11)** — 46.38 tok/s
+    (1.61×) on the same card with gates at least matching;
+    first sm_75 runtime evidence for the path. Post-swap
+    re-baseline 47.79 tok/s, and the **seat-shape switch
+    to Strata + DFlash2 was made on 2026-12-12** (llama.cpp
+    shape retained as rollback).
+  - **nvdriver vs stock 580.178.04** — sustained FP32
+    **PARITY** (−0.31% mean gap); completion latency
+    **STRUCTURAL** (the GR non-stall interrupt is never
+    raised on TU104; blocking waits quantize to a 100 ms
+    fallback tick); P2P establishment ceiling
+    mechanism-proven (the BAR1 window's edge) with a fix
+    validated at 256 MiB and filed upstream; the current
+    pin (upstream master + the P2P fix) passes the **full
+    chain** — `make check`, SIM 2,630/0, guest parity
+    37/37, full P2P battery clean. The FP16 deficit's
+    fine-tune phase **closed**: at locked clocks the gap
+    is zero (CI95 [−0.105, +0.135]%), and the fan-stopped
+    gap decomposes entirely into SM-clock residency — a
+    power-policy difference (~118 W stock vs ~112.5 W),
+    not an execution deficit. The GSP-fallback suspicion
+    is excluded (identical GSP-RM firmware on both arms);
+    the fn 72 payload question closed unanswered
+    (capture structurally unreachable). The VFIO guest's
+    standing attach is now the root-port shape, and a
+    completed FLR clears the clock latch.
+  - **`--moe-cache-mib` VERIFIED-LIVE (2026-12-08)** —
+    exact to the MiB, and it beats the fork built to
+    replace it (32.12 vs 27.80 tok/s at matched VRAM).
+  - **Engine-compat audit (2026-12-10)** — 20 engines at
+    source level: 11 run unpatched on the floor, exactly
+    4 genuine floors; and the companion non-AVX2 study
+    (2026-12-09): two of three "AVX2-required" engines
+    have no AVX2 in code.
+  - **RTX 4000 firmware (2026-12-10)** — the 125 W
+    ceiling is firmware-stored and identical on both
+    drivers (board power limit exonerated); the three
+    cards are not firmware-identical.
+  - **Paper tests PT-001 → PT-008 (2026-12-07 → 09)** —
+    span-of-control UNCONFIRMED across three attempts;
+    process-vs-answer grading gap +12.0 points with a 45%
+    false-pass anatomy; routing scorings agree, no flip;
+    first-to-repeat ties majority-64 at 53% of rollouts
+    (bar not met); annotation faithfulness priced
+    (0.0 vs 25.9 errors/100 units).
+  - **DDR3-1866 verification (2026-12-12)** — the 1866
+    set configured at 1866 on every stick; Triad
+    ≈42.9 GB/s per socket NT (+25% over the same-day
+    1333 anchor), ≈31.2 temporal. The citable figures
+    are 42.9 / 31.2 — not the ~48 the raw clock ratio
+    suggests.
+- **Platform pages refreshed in this update** — the
+  Fortress page now states the settled 2026-12-12
+  fingerprint (2× E5-2687W v2, 128 GB DDR3-1866, native-
+  Ubuntu host, 3× RTX 4000, host driver 595.112.07, guest
+  lane on stock 580.178.04 vs the current nvdriver pin);
+  the Mint page gains the November judge-lane addendum.
+  Earlier entries still state the fingerprint in force at
+  their measurement.
+- **Contributions** (see `contributions/`): the llama.cpp
+  bug report remains DRAFT — NOT SENT; the nvdriver
+  upstream work is now tracked alongside it — PR #1135
+  MERGED (2026-12-09), PR #1264 OPEN, PR #1367 OPEN
+  (the P2P fix, CI green), PR #1259 CLOSED as superseded
+  by #1367.
 
