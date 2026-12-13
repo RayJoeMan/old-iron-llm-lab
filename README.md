@@ -1,7 +1,7 @@
 # Fleet Findings — measured results from a home-lab LLM fleet
 
 > **Status: PUBLIC (since 2026-11-06).** Contents current as of
-> 2026-12-12: the Mint adoption batches and the 2026-11-12 Mint
+> 2026-12-13: the Mint adoption batches and the 2026-11-12 Mint
 > rulings, the Fortress certified batteries R10–R17 plus the
 > Tranche A session-variable battery (F-70 → F-100), one
 > explicitly INTERIM page for the still-running R19 battery, and
@@ -10,7 +10,8 @@
 > in `docs/`: the open-source-driver (nvdriver) program records,
 > the Qwen4 seat trials and the seat-shape switch, the
 > paper-test series, and the post-swap / DDR3-1866 platform
-> refresh.
+> refresh, and the 2026-12-13 Strata tuning,
+> clock-protocol, and NOWAIT-adoption record.
 
 ## What this is
 
@@ -80,7 +81,7 @@ evals/          descriptions of the frozen eval sets behind the findings
 
 See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
 
-## Contents (2026-12-12)
+## Contents (2026-12-13)
 
 - **109 finding entries** in `findings/` (see `findings/README.md`
   for the index):
@@ -161,6 +162,23 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     re-baseline 47.79 tok/s, and the **seat-shape switch
     to Strata + DFlash2 was made on 2026-12-12** (llama.cpp
     shape retained as rollback).
+  - **Strata tuning + clock protocol (2026-12-13)** —
+    the knob sweep's one survivor (draft-conf 0.45)
+    plus node-1 NUMA pinning: 50.62 → **52.28 tok/s**
+    at DDR3-1866 on the bench basis. The 3-card span's
+    loss was a DVFS clock-residency artifact: locked
+    at 1770 MHz the span runs **88.59 tok/s**, and the
+    full protocol (n=60/arm) makes span clock locks
+    **mandatory (+47.53%)** while single-card shapes
+    gain nothing from locking. `STRATA_ADAPT_NOWAIT=1`
+    removed the adaptive tier's blocking wait
+    (apply_pending 13.69% → 0.052% of round wall) for
+    **+7.59%** (55.55 vs 51.63 tok/s median) and was
+    **adopted into the seat shape on 2026-12-13**. A
+    staging-hook build that measured +3.06% at 5 reps
+    **reversed at 15 reps (−4.03%) and was NOT
+    ADOPTED** — filed as the program's small-sample
+    cautionary record.
   - **nvdriver vs stock 580.178.04** — sustained FP32
     **PARITY** (−0.31% mean gap); completion latency
     **STRUCTURAL** (the GR non-stall interrupt is never

@@ -44,6 +44,11 @@
   seat record). The Qwen4 automation seat's shape of record
   is Strata v0.2.29 + DFlash2 (switched 2026-12-12; the
   llama.cpp shape is the rollback).
+  `STRATA_ADAPT_NOWAIT=1` joined the shape on
+  2026-12-13 (N-28: +7.59% at the median with the
+  blocking wait verifiably removed; adopted by the
+  owner the same day — see the 2026-12-13 record in
+  `docs/`).
 - **Guest lane:** a VFIO guest (Debian) carries the
   open-source-driver program: stock 580.178.04 vs the
   nvdriver pin `830a98d4` (upstream master + the fleet's
@@ -75,3 +80,9 @@
 - **2026-12-12, post-install:** the fingerprint above.
   Seat numbers at 1866 had not been re-baselined when this
   page was settled.
+- **2026-12-13:** the seat was re-baselined at 1866
+  (bench basis: adopted config 50.62 tok/s, tuned shape
+  52.28, NOWAIT median 55.55) and the clock-lock
+  protocol was measured — span serves lock 1770 MHz
+  (mandatory), single-card shapes do not lock. See the
+  2026-12-13 record in `docs/`.
