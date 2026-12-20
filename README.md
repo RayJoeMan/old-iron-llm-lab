@@ -203,7 +203,19 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     with FP16 −3.76% and FP32 sustained −0.84% (a
     clock-residency step-down after ~60 s) as the accepted
     counterweight; the 2026-12-19 v0.4.0 delta audit found
-    those verdicts carry over a v0.4.0 re-pin in whole. The VFIO guest's
+    those verdicts carry over a v0.4.0 re-pin in whole.
+    The 2026-12-19 desk phase closed the source side of
+    the residency question: no site in the fn 72 init
+    exchange is indicted (the enforced budget is
+    firmware-derived from the shared VBIOS in both arms),
+    so the patch leg does not exist and the question
+    rests on a wire capture; the B-11 epoch-marker
+    instrument is built and desk-qualified; upstream
+    #1893/#1902 change nothing on this pin; and the
+    display audit found every display path a first-ever
+    execution, with a virtual-display counterfeit risk
+    the sink day must design around (see the 2026-12-19
+    desk-phase record in docs/). The VFIO guest's
     standing attach is now the root-port shape, and a
     completed FLR clears the clock latch.
   - **`--moe-cache-mib` VERIFIED-LIVE (2026-12-08)** —
