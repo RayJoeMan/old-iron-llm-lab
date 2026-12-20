@@ -84,3 +84,27 @@ the level the program needed: image size, hash, power
 tables, delivery budget, per-card versions. Writing to
 the flash is a different question, parked by the owner;
 nothing here was written.
+
+## Later record (2026-12-11) — the romfile delivery route is not faithful (Q144)
+
+A guest probe set out to test whether the GSP's enforced
+budget is derived from the stored table, by delivering an
+edited VBIOS image via QEMU's `romfile=` argument. It
+stopped at its control gate: on both control boots the guest
+driver reported the physical card's own VBIOS
+(90.04.87.00.01), not the romfile's (90.04.99.00.02), and
+its residency numbers reproduced the standing record
+(stock 1545 MHz / ~119 W / 0x4 share 0.09; nvdriver
+1485 MHz / ~110 W / 0x4 share 0.95; parity 37/37 both
+boots). Verdict: **on this guest shape, vfio-pci romfile
+does not control the VBIOS the guest NVIDIA driver
+consumes** — the route is proven unfaithful, and the
+evidence does not separate whether QEMU/vfio served the
+physical ROM despite the argument or the driver read flash
+by another path. No derivation verdict was issued; the
+edited images were never booted and are not published; no
+flash write occurred. The table itself stands as recorded
+above: both slots carry the identical 100,000 / 125,000 /
+125,000 mW triple. Whether the enforced budget is derived
+from that table at init remains open; the remaining route
+(a flash write) is parked by the owner.

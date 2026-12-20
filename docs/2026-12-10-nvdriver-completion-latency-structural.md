@@ -96,3 +96,21 @@ distributions do not overlap). A patch candidate is named
 the missing piece is engine-side enablement in the setup
 sequence — and is reported, not built, by this lane. Until
 then the workaround is application-side: spin scheduling.
+
+## Later record (2026-12-11) — the named candidate was built, and it is not patchable at the named site
+
+The patch candidate this record names was built and validated
+(Q149, full 5-boot window, 2026-12-11): mirror the non-stall
+event alloc into GSP-RM and forward SET_NOTIFICATION, in
+stock's order. It changed nothing measurable — big-shape
+batch-1 excess +77.642 / +77.376 ms (candidate) vs +77.272 /
++77.310 (frozen) and +0.393 (stock); GR0 seen = 0 on every
+boot; parity 37/37 throughout; serving unmoved. Verdict:
+**NOT PATCHABLE AT THE NAMED SITE.** What the lane could not
+do is observe GSP-RM's side of the registration — the
+witnesses its desk record named do not exist in this
+driver's dmesg vocabulary — so its three readings
+(firmware accepts-and-does-not-forward / the legs arrived in
+a form GSP-RM does not act on / the closed-binary citations
+describe the firmware's actual behaviour) all turn on that
+missing witness. The candidate tree stands unfiled.
