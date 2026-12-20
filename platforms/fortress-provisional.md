@@ -51,8 +51,12 @@
   `docs/`).
 - **Guest lane:** a VFIO guest (Debian) carries the
   open-source-driver program: stock 580.178.04 vs the
-  nvdriver pin `830a98d4` (upstream master + the fleet's
-  P2P fix; full chain validated 2026-12-12 — `make check`,
+  nvdriver pin `cb560c8c` (branch `repin-2026-12-16`,
+  adopted by the owner 2026-12-17; upstream base + the
+  fleet's carried P2P fix; guest battery 2026-12-16 —
+  parity 37/37 ×2, soak/stress clean; see the 2026-12-19
+  pin record in `docs/`). The previous pin, `830a98d4`,
+  was full-chain validated 2026-12-12 (`make check`,
   SIM 2,630/0, guest parity 37/37). The standing attach is
   the **root-port shape** (adopted 2026-12-12): the passed
   card sits behind an emulated PCIe root port at guest

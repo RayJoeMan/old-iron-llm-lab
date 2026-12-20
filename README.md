@@ -196,7 +196,26 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     not an execution deficit. The GSP-fallback suspicion
     is excluded (identical GSP-RM firmware on both arms);
     the fn 72 payload question closed unanswered
-    (capture structurally unreachable). The VFIO guest's
+    (capture structurally unreachable). A new pin
+    (`repin-2026-12-16`, `cb560c8c`) passed the full guest
+    battery on 2026-12-16 (parity 37/37 ×2, 12,000-op soak
+    and 300 s stress clean) and was adopted on 2026-12-17,
+    with FP16 −3.76% and FP32 sustained −0.84% (a
+    clock-residency step-down after ~60 s) as the accepted
+    counterweight; the 2026-12-19 v0.4.0 delta audit found
+    those verdicts carry over a v0.4.0 re-pin in whole.
+    The 2026-12-19 desk phase closed the source side of
+    the residency question: no site in the fn 72 init
+    exchange is indicted (the enforced budget is
+    firmware-derived from the shared VBIOS in both arms),
+    so the patch leg does not exist and the question
+    rests on a wire capture; the B-11 epoch-marker
+    instrument is built and desk-qualified; upstream
+    #1893/#1902 change nothing on this pin; and the
+    display audit found every display path a first-ever
+    execution, with a virtual-display counterfeit risk
+    the sink day must design around (see the 2026-12-19
+    desk-phase record in docs/). The VFIO guest's
     standing attach is now the root-port shape, and a
     completed FLR clears the clock latch.
   - **`--moe-cache-mib` VERIFIED-LIVE (2026-12-08)** —
@@ -235,7 +254,9 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
 - **Contributions** (see `contributions/`): the llama.cpp
   bug report remains DRAFT — NOT SENT; the nvdriver
   upstream work is now tracked alongside it — PR #1135
-  MERGED (2026-12-09), PR #1264 OPEN, PR #1367 OPEN
-  (the P2P fix, CI green), PR #1259 CLOSED as superseded
-  by #1367.
+  MERGED (2026-12-09), PR #1264 CLOSED upstream as
+  superseded by PR #1579, PR #1367 OPEN (the P2P fix;
+  CI green 2026-12-12; the upstream branch has since gone
+  stale against master — see `contributions/`), PR #1259
+  CLOSED as superseded by #1367.
 
