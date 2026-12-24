@@ -215,7 +215,26 @@ See `STRUCTURE.md` for the full tree and the conventions for adding an entry.
     display audit found every display path a first-ever
     execution, with a virtual-display counterfeit risk
     the sink day must design around (see the 2026-12-19
-    desk-phase record in docs/). The VFIO guest's
+    desk-phase record in docs/). On 2026-12-23 the
+    620 line (tree `d9396466`) was adopted as the
+    nvdriver of record and ran bare metal as the
+    host's own driver: parity 37/37 on the metal,
+    generation 98.9 tok/s against the 94.2 stock
+    reference, PLM locked on the metal exactly as in
+    the guest (unlock refused, zero writes), and the
+    full DRM surface present with a desktop session
+    still unproven. The +117,833,728 B total_mem
+    delta was root-caused on 2026-12-24 to a
+    reporting convention (stock subtracts its
+    reserved heap from the client-visible total;
+    nvdriver applies that cap on its 580 path only),
+    with the delta proven genuinely allocatable by a
+    fill-to-top test; the PR #1367 requalification's
+    one failed leg was closed the same day as a
+    construction artifact (stock faults identically).
+    A 24-hour bare-metal soak as the machine's main
+    driver is in progress (see the 2026-12-24 record
+    in docs/). The VFIO guest's
     standing attach is now the root-port shape, and a
     completed FLR clears the clock latch.
   - **`--moe-cache-mib` VERIFIED-LIVE (2026-12-08)** —
