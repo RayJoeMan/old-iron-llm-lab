@@ -1,0 +1,48 @@
+# action_grammar.gbnf — GBNF grammar for the Step 1 action format
+# (CONTRACT.md §5 / §8). BEST-EFFORT DRAFT for the P0b probe only; the
+# gateway must work with grammar_enabled: false, and ships that way until
+# P0b rules.
+#
+# What it constrains: the generation must open with the ```action fence
+# line, followed by ONE JSON object (the header) that MUST contain a
+# "tool" string plus arbitrary further string-keyed JSON arguments, then
+# the closing fence. After the closing fence the body is unconstrained
+# (any bytes to end of generation), matching §5: body-carrying tools take
+# the remainder of the generation verbatim.
+#
+# Known limits of this draft:
+# - GBNF cannot require that "tool" be one of the known tool names, nor
+#   that per-tool required arguments be present — that stays with
+#   validate_tool_call at the gateway, by design.
+# - GBNF cannot express "the header object has a \"tool\" key" together
+#   with arbitrary OTHER keys in any order; this draft requires "tool" to
+#   be the FIRST key. A model that emits another key first is rejected by
+#   the grammar even though the parser would accept it — P0b must measure
+#   whether that strictness costs adherence before grammar ships.
+# - The unconstrained body uses a byte-range repetition; multibyte UTF-8
+#   sequences are accepted byte-wise, not validated as code points.
+# - Think blocks (<think>...</think>) before the action are NOT admitted
+#   by this grammar; if P0b's grammar-on arm needs them, root must gain an
+#   optional think prefix (the parser already strips them grammar-off).
+
+root ::= action
+
+action ::= "```action\n" header "\n```" body
+
+header ::= "{" ws "\"tool\"" ws ":" ws string (ws "," ws pair)* ws "}"
+pair ::= string ws ":" ws value
+
+value ::= string | number | object | array | "true" | "false" | "null"
+object ::= "{" ws (pair (ws "," ws pair)*)? ws "}"
+array ::= "[" ws (value (ws "," ws value)*)? ws "]"
+
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" hex hex hex hex)
+hex ::= [0-9a-fA-F]
+number ::= "-"? int frac? exp?
+int ::= "0" | [1-9] [0-9]*
+frac ::= "." [0-9]+
+exp ::= ("e" | "E") ("+" | "-")? [0-9]+
+ws ::= [ \t\n]*
+
+body ::= [\x00-\xFF]*

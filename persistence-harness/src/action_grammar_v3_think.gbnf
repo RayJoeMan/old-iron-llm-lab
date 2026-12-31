@@ -1,0 +1,42 @@
+# action_grammar_v3_think.gbnf — think-prefix variant of the v3
+# terminating grammar (surface lane). Selected ONLY when config
+# grammar_think_prefix=true (default false; the probe battery screens
+# think on/off). Everything after the think prefix is identical to
+# action_grammar_v3.gbnf: exactly ONE action, then the generation
+# ends (root completion admits only EOS).
+#
+# The think prefix is BOUNDED: at most 4096 think units before the
+# closing </think>. A think unit is any character except "<", or a
+# "<" not followed by "/" -- so the only "</" sequence in the prefix
+# is the closing tag itself, and think content cannot smuggle an
+# action fence (it contains no ```action opener requirement either
+# way: the parser strips think blocks before action extraction).
+# Known cost, accepted: think content cannot contain "</" or end
+# with a bare "<".
+
+root ::= think-prefix action
+
+think-prefix ::= "<think>\n" think-body "</think>\n"
+think-body ::= think-unit{0,4096}
+think-unit ::= [^<] | ("<" [^/])
+
+action ::= "```action\n" header "\n```" body
+
+header ::= "{" ws "\"tool\"" ws ":" ws string (ws "," ws pair)* ws "}"
+pair ::= string ws ":" ws value
+
+value ::= string | number | object | array | "true" | "false" | "null"
+object ::= "{" ws (pair (ws "," ws pair)*)? ws "}"
+array ::= "[" ws (value (ws "," ws value)*)? ws "]"
+
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" hex hex hex hex)
+hex ::= [0-9a-fA-F]
+number ::= "-"? int frac? exp?
+int ::= "0" | [1-9] [0-9]*
+frac ::= "." [0-9]+
+exp ::= ("e" | "E") ("+" | "-")? [0-9]+
+ws ::= [ \t\n]*
+
+body ::= body-unit{0,4800}
+body-unit ::= [^`] | ("`" [^`]) | ("``" [^`])

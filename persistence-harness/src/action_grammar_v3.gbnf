@@ -1,0 +1,55 @@
+# action_grammar_v3.gbnf — GBNF grammar for the v3 action format
+# (surface lane, persistence-harness v3). TERMINATING grammar.
+#
+# Exactly ONE action per generation: root is a single action block and
+# nothing else. When root completes, no further token can extend the
+# generation, so the only continuation the sampler admits is EOS --
+# the generation ends right after its one action. There is no open
+# byte-class body (the v2 draft's body ::= [\x00-\xFF]* is gone: that
+# tail is what made multi-action generations -- clock, clock, work --
+# grammar-conformant in src3).
+#
+# Body: the body of a body-carrying tool follows the closing fence,
+# bounded by the body cap: at most 4800 body units (the shipped
+# body_cap_chars default; gateway.body_cap_problem enforces the live
+# config cap parser-side as well). A body unit is any character except
+# a backtick, or a single/double backtick followed by a non-backtick --
+# so a triple-backtick fence can NEVER appear inside a body, and a
+# second ```action block is unparseable-by-construction, not merely
+# discouraged. (Parser-side, grammar-off, gateway.parse_generation
+# reaches the same end by the other route: a generation with a second
+# action block is rejected as a whole, kind=multi_action, and nothing
+# in it executes. Known cost, accepted for the terminating property:
+# bodies cannot contain triple-backtick fences, and a body cannot end
+# with a bare backtick.)
+#
+# The clock tool does not exist in v3 and appears nowhere in this
+# grammar's tool universe (tool names stay validator-checked, as in
+# v2: GBNF cannot enumerate them without freezing the set here).
+#
+# Think blocks are NOT admitted by this variant. The switchable
+# think-prefix variant is action_grammar_v3_think.gbnf, selected by
+# config grammar_think_prefix=true (default false = this file).
+
+root ::= action
+
+action ::= "```action\n" header "\n```" body
+
+header ::= "{" ws "\"tool\"" ws ":" ws string (ws "," ws pair)* ws "}"
+pair ::= string ws ":" ws value
+
+value ::= string | number | object | array | "true" | "false" | "null"
+object ::= "{" ws (pair (ws "," ws pair)*)? ws "}"
+array ::= "[" ws (value (ws "," ws value)*)? ws "]"
+
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" hex hex hex hex)
+hex ::= [0-9a-fA-F]
+number ::= "-"? int frac? exp?
+int ::= "0" | [1-9] [0-9]*
+frac ::= "." [0-9]+
+exp ::= ("e" | "E") ("+" | "-")? [0-9]+
+ws ::= [ \t\n]*
+
+body ::= body-unit{0,4800}
+body-unit ::= [^`] | ("`" [^`]) | ("``" [^`])
