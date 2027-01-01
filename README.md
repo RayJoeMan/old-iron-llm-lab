@@ -13,6 +13,11 @@
 > refresh, and the 2026-12-13 Strata tuning,
 > clock-protocol, and NOWAIT-adoption record.
 
+**License:** © AEIV LLC, all rights reserved. This is not open-source
+software. Running the harness for evaluation and testing — and publishing
+your results — is permitted; see [LICENSE](LICENSE). Commercial use
+requires a separate written license from AEIV LLC.
+
 ## What this is
 
 A curated collection of **measured findings** from a small, deliberately old-hardware

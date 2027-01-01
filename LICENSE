@@ -1,0 +1,31 @@
+Copyright © 2026–2027 AEIV LLC. All rights reserved.
+
+The code, documentation, and other materials in this repository — including
+the persistence harness — are the property of AEIV LLC. Except for the
+limited testing permission below, no license or right of any kind is
+granted: you may not use, copy, modify, merge, publish, distribute,
+sublicense, or sell any part of this repository without prior written
+permission from AEIV LLC.
+
+TESTING PERMISSION
+
+AEIV LLC grants any person a limited, non-exclusive, non-transferable
+permission to:
+
+- download and run the persistence harness in this repository, on their own
+  hardware and accounts, solely for personal evaluation and testing;
+- publish test results, benchmarks, and commentary about the harness,
+  provided the published results identify the version tested (commit or
+  release) and do not claim or imply endorsement by AEIV LLC.
+
+This permission does not allow commercial use of the harness or any other
+material in this repository, incorporation into any product or service, or
+redistribution of the code (sharing a link to this repository is fine).
+This permission may be revoked at any time with respect to future use.
+
+Third-party components and dependencies used by this code are governed by
+their own licenses.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED. IN NO EVENT SHALL AEIV LLC BE LIABLE FOR ANY CLAIM OR DAMAGES
+ARISING FROM THEIR USE.
